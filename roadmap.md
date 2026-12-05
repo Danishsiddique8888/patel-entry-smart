@@ -1,0 +1,4 @@
+- [ ] Link Twilio and confirm an available Verify Service SID.
+- [ ] Add OTP verification before visitor lookup and protect lookup/submission with a same-number verified session.
+- [ ] Verify OTP states and preserve the original webhook and Visitor Pass; mark live SMS pending until tested on an approved +91 number.
+- [ ] Apply the required package update, confirm the preview is clean, and commit the completed changes.
