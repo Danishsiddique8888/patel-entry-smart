@@ -62,6 +62,62 @@ export type Database = {
           },
         ]
       }
+      visitor_otp_limits: {
+        Row: {
+          failed_attempts: number
+          failed_window_started_at: string
+          last_sent_at: string | null
+          locked_until: string | null
+          mobile_number: string
+          send_count: number
+          send_window_started_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          failed_attempts?: number
+          failed_window_started_at?: string
+          last_sent_at?: string | null
+          locked_until?: string | null
+          mobile_number: string
+          send_count?: number
+          send_window_started_at?: string
+          updated_at?: string
+        }
+        Update: {
+          failed_attempts?: number
+          failed_window_started_at?: string
+          last_sent_at?: string | null
+          locked_until?: string | null
+          mobile_number?: string
+          send_count?: number
+          send_window_started_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      visitor_otp_sessions: {
+        Row: {
+          created_at: string
+          expires_at: string
+          mobile_number: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at: string
+          mobile_number: string
+          token_hash: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          mobile_number?: string
+          token_hash?: string
+        }
+        Relationships: []
+      }
       visitor_profiles: {
         Row: {
           created_at: string
@@ -98,7 +154,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      record_visitor_otp_failure: {
+        Args: { _mobile_number: string }
+        Returns: {
+          locked: boolean
+          retry_after_seconds: number
+        }[]
+      }
+      reserve_visitor_otp_send: {
+        Args: { _mobile_number: string }
+        Returns: {
+          allowed: boolean
+          reason: string
+          retry_after_seconds: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
